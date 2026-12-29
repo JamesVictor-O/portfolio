@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { themeScript } from "@/components/theme-toggle";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -16,7 +17,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={GeistSans.variable}>
+    // The theme script sets the `dark` class before React loads.
+    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="mx-auto flex min-h-dvh max-w-5xl flex-col px-6 font-sans antialiased">
         <a
           href="#main"

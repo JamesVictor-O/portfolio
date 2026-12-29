@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return (
@@ -14,6 +15,9 @@ export function SiteHeader() {
           </li>
           <li>
             <a href="#contact">Contact</a>
+          </li>
+          <li className="flex items-center">
+            <ThemeToggle />
           </li>
         </ul>
       </nav>

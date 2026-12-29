@@ -75,13 +75,12 @@ export const openSource = {
       { org: "starknet" },
       ".",
     ],
-    // TODO: add the dates of the OnlyDust internship once confirmed.
     [
       "That work led to a ",
-      { strong: "three-month internship" },
+      { strong: "three-month Open-Source Fellowship" },
       " at ",
       { org: "onlydust" },
-      ", contributing to products on ",
+      ", starting in May 2025, contributing to products on ",
       { org: "stellar" },
       ".",
     ],

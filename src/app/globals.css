@@ -1,12 +1,33 @@
 @import "tailwindcss";
 
+/* `dark:` styles apply when <html> has the `dark` class (see layout.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Design tokens. Change the look of the site here. */
 @theme {
   --color-paper: #f4f1ea;
   --color-ink: #191814;
   --color-muted: #66625a;
   --color-line: #d8d3c7;
+  /* Raised surfaces: pills and image frames. */
+  --color-surface: #ffffff;
   --font-sans: var(--font-geist-sans);
+}
+
+/* The same tokens in dark mode, so every component follows. */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --color-paper: #151412;
+    --color-ink: #ece8df;
+    --color-muted: #9d978b;
+    --color-line: #2f2d28;
+    --color-surface: #1e1d1a;
+  }
 }
 
 @layer base {

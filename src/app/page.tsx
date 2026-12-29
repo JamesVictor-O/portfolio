@@ -4,6 +4,7 @@ import { HangingCard } from "@/components/hanging-card";
 import {
   ArrowUpRightIcon,
   GitHubLogo,
+  GraduationCapIcon,
   GridIcon,
   LinkedInLogo,
   PullRequestIcon,
@@ -11,6 +12,7 @@ import {
 } from "@/components/icons";
 import { LogoPill, ProductPill } from "@/components/product-pill";
 import { ProjectCard } from "@/components/project-card";
+import { education } from "@/content/education";
 import { openSource, orgs, type RichText } from "@/content/open-source";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -145,6 +147,7 @@ export default function HomePage() {
                     alt=""
                     width={64}
                     height={64}
+                    unoptimized
                     className="size-8 rounded-full border border-line"
                   />
                   {item.name}
@@ -189,6 +192,76 @@ export default function HomePage() {
             <ArrowUpRightIcon className="size-3.5" />
           </a>
         </div>
+      </section>
+
+      <section
+        id="education"
+        aria-labelledby="education-heading"
+        className="mt-24 sm:mt-32"
+      >
+        <h2
+          id="education-heading"
+          className="flex items-center gap-3 text-xl font-medium"
+        >
+          <GraduationCapIcon className="size-5 text-muted" />
+          <span className="underline decoration-line decoration-2 underline-offset-[6px]">
+            Education
+          </span>
+        </h2>
+
+        <ul className="mt-8 border-b border-line">
+          {education.map((item) => (
+            <li
+              key={item.title}
+              className="grid gap-3 border-t border-line py-8 sm:grid-cols-[1fr_2fr] sm:gap-8"
+            >
+              <div>
+                <p className="flex items-center gap-2.5 font-medium text-ink">
+                  {item.logo && (
+                    <Image
+                      src={item.logo}
+                      alt=""
+                      width={64}
+                      height={64}
+                      unoptimized
+                      className="size-8 rounded-full border border-line"
+                    />
+                  )}
+                  {item.school}
+                </p>
+                <p
+                  className={`mt-2 text-xs tracking-[0.25em] text-muted uppercase ${item.logo ? "pl-[2.625rem]" : ""}`}
+                >
+                  {item.kind}
+                </p>
+              </div>
+              <div className="space-y-3 text-base/relaxed text-pretty text-muted">
+                <p>
+                  <span className="font-medium text-ink">{item.title}</span>
+                  {item.when && <> · {item.when}</>}
+                </p>
+                {item.about && <p>{item.about}</p>}
+                {item.work && <p>{item.work}</p>}
+                {item.links.length > 0 && (
+                  <p className="flex flex-wrap gap-x-5 gap-y-2">
+                    {item.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`${linkClass} inline-flex items-center gap-1.5 text-sm`}
+                      >
+                        {link.label}
+                        <ArrowUpRightIcon className="size-3.5" />
+                      </a>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

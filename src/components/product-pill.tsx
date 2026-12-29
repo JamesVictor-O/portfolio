@@ -20,14 +20,22 @@ export function ProductPill({ product, href }: Props) {
   const { name, width, height } = products[product];
 
   const pill = (
-    <span className="inline-flex h-[1.75em] items-center rounded-full border border-line bg-white/70 px-[0.6em] align-middle shadow-[0_1px_0_rgb(25_24_20/0.04)]">
+    <span className="inline-flex h-[1.75em] items-center rounded-full border border-line bg-surface/70 px-[0.6em] align-middle shadow-[0_1px_0_rgb(25_24_20/0.04)]">
       <Image
         src={`/product-logos/${product}/${product}-logo-light.svg`}
         alt={name}
         width={width}
         height={height}
         unoptimized
-        className="h-[1.05em] w-auto"
+        className="h-[1.05em] w-auto dark:hidden"
+      />
+      <Image
+        src={`/product-logos/${product}/${product}-logo-dark.svg`}
+        alt={name}
+        width={width}
+        height={height}
+        unoptimized
+        className="hidden h-[1.05em] w-auto dark:block"
       />
     </span>
   );
@@ -55,13 +63,13 @@ type LogoPillProps = {
 /** Another organisation's square logo and name, set inline in running text. */
 export function LogoPill({ name, logo, href }: LogoPillProps) {
   const pill = (
-    <span className="inline-flex h-[1.75em] items-center gap-[0.4em] rounded-full border border-line bg-white/70 pr-[0.65em] pl-[0.25em] align-middle text-ink shadow-[0_1px_0_rgb(25_24_20/0.04)]">
+    <span className="inline-flex h-[1.75em] items-center gap-[0.4em] rounded-full border border-line bg-surface/70 pr-[0.65em] pl-[0.25em] align-middle text-ink shadow-[0_1px_0_rgb(25_24_20/0.04)]">
       <Image
         src={logo}
         alt=""
         width={48}
         height={48}
-        unoptimized={logo.endsWith(".svg")}
+        unoptimized
         className="size-[1.25em] rounded-full"
       />
       <span className="leading-none">{name}</span>

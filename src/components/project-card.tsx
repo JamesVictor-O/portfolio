@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { ProjectImage } from "./project-image";
+import { ProjectLogo } from "./project-logo";
 
 type Props = { project: Project; preload?: boolean };
 
@@ -11,16 +11,7 @@ export function ProjectCard({ project, preload }: Props) {
       <ProjectImage project={project} preload={preload} />
       <div className="mt-4 flex items-baseline justify-between gap-6">
         <h3 className="flex items-center gap-2 font-medium">
-          {project.logo && (
-            <Image
-              src={project.logo}
-              alt=""
-              width={48}
-              height={48}
-              unoptimized
-              className="h-5 w-auto rounded-[22%]"
-            />
-          )}
+          <ProjectLogo project={project} className="h-5" />
           <span className="underline-offset-4 group-hover:underline">
             {project.name}
           </span>

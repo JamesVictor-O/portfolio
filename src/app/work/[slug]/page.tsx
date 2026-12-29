@@ -13,6 +13,7 @@ import {
 } from "@/components/icons";
 import { DemoVideo } from "@/components/demo-video";
 import { ProjectImage } from "@/components/project-image";
+import { ProjectLogo } from "@/components/project-logo";
 import { YouTubePlayer } from "@/components/youtube-player";
 import { getProject, projects, type Project } from "@/content/projects";
 
@@ -64,16 +65,7 @@ export default async function ProjectPage({
         Case study · {number}
       </p>
       <h1 className="mt-3 flex items-center gap-3 text-4xl font-medium tracking-tight">
-        {project.logo && (
-          <Image
-            src={project.logo}
-            alt=""
-            width={48}
-            height={48}
-            unoptimized
-            className="h-[0.9em] w-auto rounded-[22%]"
-          />
-        )}
+        <ProjectLogo project={project} className="h-[0.9em]" />
         {project.name}
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">{project.summary}</p>
@@ -101,9 +93,12 @@ export default async function ProjectPage({
 
       <div className="mt-12">
         {project.youtube ? (
-          <YouTubePlayer {...project.youtube} poster={project.video?.poster} />
+          <YouTubePlayer
+            {...project.youtube}
+            poster={project.video?.poster ?? project.image?.src}
+          />
         ) : project.video ? (
-          <DemoVideo {...project.video} />
+          <DemoVideo {...project.video} preload />
         ) : (
           <ProjectImage project={project} preload />
         )}
@@ -149,7 +144,7 @@ export default async function ProjectPage({
             <figure className="mt-8 sm:col-span-2">
               <a
                 href={section.image.src}
-                className="block border border-line bg-white/60 p-2 sm:p-10"
+                className="block border border-line bg-surface/60 p-2 sm:p-10"
               >
                 <Image
                   src={section.image.src}
@@ -204,16 +199,7 @@ function NextProject({ project }: { project: Project }) {
           Next project
         </p>
         <p className="mt-4 flex items-center gap-3 text-3xl font-medium tracking-tight">
-          {project.logo && (
-            <Image
-              src={project.logo}
-              alt=""
-              width={48}
-              height={48}
-              unoptimized
-              className="h-[0.9em] w-auto rounded-[22%]"
-            />
-          )}
+          <ProjectLogo project={project} className="h-[0.9em]" />
           {project.name}
           <ArrowRightIcon className="size-6 transition-transform group-hover:translate-x-1" />
         </p>

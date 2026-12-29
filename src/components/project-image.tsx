@@ -13,7 +13,7 @@ export function ProjectImage({ project, preload = false }: Props) {
   if (!project.image && project.video) {
     return (
       <div className="aspect-video" style={{ backgroundColor: project.color }}>
-        <DemoVideo {...project.video} decorative />
+        <DemoVideo {...project.video} decorative preload={preload} />
       </div>
     );
   }

@@ -26,6 +26,8 @@ export type Project = {
   mark?: { src: string; alt: string; width: number; height: number };
   /** The product's square mark, shown beside its name. */
   logo?: string;
+  /** The mark for dark mode, if it differs. */
+  logoDark?: string;
   links: { label: string; href: string }[];
   /** Case study body. One entry per heading. */
   sections: Section[];
@@ -37,6 +39,8 @@ export type YouTubeVideo = { youtubeId: string; title: string; start?: number };
 /** A video file in /public. Plays muted on a loop while on screen, unless motion is reduced. */
 export type FileVideo = {
   src: string;
+  /** A smaller copy (854px wide) for phones. */
+  mobileSrc?: string;
   /** Still image shown before playing, and on the home page. */
   poster?: string;
   /** Accessible name for the video. */
@@ -65,6 +69,7 @@ export const projects: Project[] = [
   {
     slug: "morva",
     logo: "/product-logos/morva/morva-mark-light.svg",
+    logoDark: "/product-logos/morva/morva-mark-dark.svg",
     name: "Morva",
     summary:
       "A checkout that lets a business get paid in the token it wants, whatever the customer is holding.",
@@ -82,6 +87,7 @@ export const projects: Project[] = [
     color: "#D9532C",
     video: {
       src: "/morva-demo-web.mp4",
+      mobileSrc: "/morva-demo-mobile.mp4",
       poster: "/morva-demo-poster.jpg",
       label: "Morva launch video, no sound",
     },
@@ -167,6 +173,7 @@ export const projects: Project[] = [
   {
     slug: "lumora",
     logo: "/product-logos/lumora/lumora-mark-light.svg",
+    logoDark: "/product-logos/lumora/lumora-mark-dark.svg",
     name: "Lumora",
     summary:
       "Shows farmers who is buying, how much and at what price, before they leave the farm.",
@@ -178,6 +185,7 @@ export const projects: Project[] = [
     color: "#C08A2E",
     video: {
       src: "/lumora-demo-web.mp4",
+      mobileSrc: "/lumora-demo-mobile.mp4",
       poster: "/lumora-demo-poster.jpg",
       label: "Lumora product demo, no sound",
     },
@@ -240,6 +248,7 @@ export const projects: Project[] = [
   {
     slug: "pact",
     logo: "/product-logos/pact/pact-mark-light.svg",
+    logoDark: "/product-logos/pact/pact-mark-dark.svg",
     name: "Pact",
     summary:
       "Shows event organisers what has been promised, what has arrived and what is safe to pay.",
@@ -260,6 +269,7 @@ export const projects: Project[] = [
     youtube: { youtubeId: "_XoTtUpMZP8", title: "Pact demo video" },
     video: {
       src: "/pact-demo-web.mp4",
+      mobileSrc: "/pact-demo-mobile.mp4",
       poster: "/pact-demo-poster.jpg",
       label: "Pact launch video, no sound",
     },
@@ -336,6 +346,7 @@ export const projects: Project[] = [
   {
     slug: "alonq",
     logo: "/product-logos/alonq/alonq-mark-light.svg",
+    logoDark: "/product-logos/alonq/alonq-mark-dark.svg",
     name: "ALONQ",
     summary:
       "Copy a trader's tokenized stock trades from a vault you own, without handing over your keys.",
@@ -355,6 +366,7 @@ export const projects: Project[] = [
     color: "#0F3D2E",
     video: {
       src: "/alonq-demo-web.mp4",
+      mobileSrc: "/alonq-demo-mobile.mp4",
       poster: "/alonq-demo-poster.jpg",
       label: "ALONQ launch video, no sound",
     },
@@ -446,7 +458,14 @@ export const projects: Project[] = [
     ],
     // TODO: add `proof` once the Nimiq Mini Apps Competition result is known.
     color: "#66C7DF",
-    // TODO: add a demo (`youtube`) or launch video and poster (`video`), and the logo.
+    // TODO: replace `image` with the launch video and poster (`video`) once made.
+    image: {
+      src: "/work/ralli/cover.png",
+      alt: "Ralli's welcome screen: \"Don't just scroll. Show up.\", with cards for today's Ralli, your community and passing it on, and sign-in with one quick signature.",
+      width: 2880,
+      height: 1556,
+    },
+    youtube: { youtubeId: "El4pCm2UQ9E", title: "Ralli demo video" },
     links: [
       { label: "Live site", href: "https://ralli-mu.vercel.app" },
       { label: "GitHub", href: "https://github.com/JamesVictor-O/Ralli" },
