@@ -1,6 +1,5 @@
 export const site = {
-  // TODO: replace with your real domain before deploying.
-  url: "https://example.com",
+  url: "https://jamesvictor.xyz",
   name: "James Victor",
   title: "Product Engineer, Payments",
   headline: "I make moving money feel simple.",
