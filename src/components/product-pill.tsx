@@ -35,11 +35,44 @@ export function ProductPill({ product, href }: Props) {
   if (!href) return pill;
 
   return (
-    <Link
-      href={href}
-      className="inline-block rounded-full align-middle transition-transform duration-200 hover:-translate-y-0.5 [&>span]:transition-colors hover:[&>span]:border-muted"
-    >
+    <Link href={href} className={pillLinkClass}>
       {pill}
     </Link>
+  );
+}
+
+const pillLinkClass =
+  "inline-block rounded-full align-middle transition-transform duration-200 hover:-translate-y-0.5 [&>span]:transition-colors hover:[&>span]:border-muted";
+
+type LogoPillProps = {
+  name: string;
+  /** A square logo, shown as a small circle before the name. */
+  logo: string;
+  /** An outside link, opened in a new tab. */
+  href?: string;
+};
+
+/** Another organisation's square logo and name, set inline in running text. */
+export function LogoPill({ name, logo, href }: LogoPillProps) {
+  const pill = (
+    <span className="inline-flex h-[1.75em] items-center gap-[0.4em] rounded-full border border-line bg-white/70 pr-[0.65em] pl-[0.25em] align-middle text-ink shadow-[0_1px_0_rgb(25_24_20/0.04)]">
+      <Image
+        src={logo}
+        alt=""
+        width={48}
+        height={48}
+        unoptimized={logo.endsWith(".svg")}
+        className="size-[1.25em] rounded-full"
+      />
+      <span className="leading-none">{name}</span>
+    </span>
+  );
+
+  if (!href) return pill;
+
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className={pillLinkClass}>
+      {pill}
+    </a>
   );
 }

@@ -1,7 +1,13 @@
 import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import { CopyButton } from "./copy-email";
-import { ArrowUpRightIcon, GitHubLogo, MailIcon, XLogo } from "./icons";
+import {
+  ArrowUpRightIcon,
+  GitHubLogo,
+  LinkedInLogo,
+  MailIcon,
+  XLogo,
+} from "./icons";
 import { LocalTime } from "./local-time";
 
 type Channel = {
@@ -33,6 +39,12 @@ const channels: Channel[] = [
     href: site.github.href,
     icon: <GitHubLogo className="size-5" />,
   },
+  {
+    label: "LinkedIn",
+    value: site.linkedin.handle,
+    href: site.linkedin.href,
+    icon: <LinkedInLogo className="size-[1.125rem]" />,
+  },
 ];
 
 export function SiteFooter() {
@@ -58,8 +70,8 @@ export function SiteFooter() {
             Bring me the problem.
           </p>
           <p className="mt-4 max-w-sm text-pretty text-muted">
-            Email is the quickest way to reach me. I&apos;m also on X and
-            GitHub.
+            Email is the quickest way to reach me. I&apos;m also on X, GitHub
+            and LinkedIn.
           </p>
         </div>
 
@@ -72,7 +84,7 @@ export function SiteFooter() {
               <span className="grid size-6 shrink-0 place-items-center text-muted transition-colors group-hover:text-ink">
                 {channel.icon}
               </span>
-              <span className="hidden w-16 shrink-0 text-muted sm:inline">
+              <span className="hidden w-20 shrink-0 text-muted sm:inline">
                 {channel.label}
               </span>
               <a

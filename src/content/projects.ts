@@ -24,6 +24,8 @@ export type Project = {
   youtube?: YouTubeVideo;
   /** Logo mark centred on the flat colour when there is no `image`. */
   mark?: { src: string; alt: string; width: number; height: number };
+  /** The product's square mark, shown beside its name. */
+  logo?: string;
   links: { label: string; href: string }[];
   /** Case study body. One entry per heading. */
   sections: Section[];
@@ -62,6 +64,7 @@ export type Section = {
 export const projects: Project[] = [
   {
     slug: "morva",
+    logo: "/product-logos/morva/morva-mark-light.svg",
     name: "Morva",
     summary:
       "A checkout that lets a business get paid in the token it wants, whatever the customer is holding.",
@@ -163,6 +166,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lumora",
+    logo: "/product-logos/lumora/lumora-mark-light.svg",
     name: "Lumora",
     summary:
       "Shows farmers who is buying, how much and at what price, before they leave the farm.",
@@ -235,6 +239,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pact",
+    logo: "/product-logos/pact/pact-mark-light.svg",
     name: "Pact",
     summary:
       "Shows event organisers what has been promised, what has arrived and what is safe to pay.",
@@ -330,6 +335,7 @@ export const projects: Project[] = [
   },
   {
     slug: "alonq",
+    logo: "/product-logos/alonq/alonq-mark-light.svg",
     name: "ALONQ",
     summary:
       "Copy a trader's tokenized stock trades from a vault you own, without handing over your keys.",
@@ -422,6 +428,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ralli",
+    logo: "/product-logos/ralli/ralli-mark-light.png",
     name: "Ralli",
     summary:
       "A social challenge network inside Nimiq Pay. Start a challenge, answer it with a photo or video, and pass it on to a friend.",

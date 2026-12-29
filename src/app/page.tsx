@@ -1,15 +1,17 @@
+import Image from "next/image";
 import { CopyEmail } from "@/components/copy-email";
 import { HangingCard } from "@/components/hanging-card";
 import {
   ArrowUpRightIcon,
   GitHubLogo,
   GridIcon,
+  LinkedInLogo,
   PullRequestIcon,
   XLogo,
 } from "@/components/icons";
-import { ProductPill } from "@/components/product-pill";
+import { LogoPill, ProductPill } from "@/components/product-pill";
 import { ProjectCard } from "@/components/project-card";
-import { openSource } from "@/content/open-source";
+import { openSource, orgs, type RichText } from "@/content/open-source";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 
@@ -62,8 +64,15 @@ export default function HomePage() {
               {site.x.handle}
             </a>
             , by email at{" "}
-            <CopyEmail email={site.email} linkClassName={linkClass} />, or see
-            my code on{" "}
+            <CopyEmail email={site.email} linkClassName={linkClass} /> or on{" "}
+            <a
+              href={site.linkedin.href}
+              className={`${linkClass} whitespace-nowrap`}
+            >
+              <LinkedInLogo className="mr-1.5 inline size-4 align-[-0.15em]" />
+              LinkedIn
+            </a>
+            , and see my code on{" "}
             <a
               href={site.github.href}
               className={`${linkClass} whitespace-nowrap`}
@@ -111,8 +120,10 @@ export default function HomePage() {
         </h2>
 
         <div className="mt-8 max-w-2xl space-y-4 text-base/relaxed text-pretty text-muted">
-          {openSource.intro.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+          {openSource.intro.map((paragraph, i) => (
+            <p key={i}>
+              <RichTextParts parts={paragraph} />
+            </p>
           ))}
         </div>
 
@@ -127,12 +138,19 @@ export default function HomePage() {
                   href={item.repo}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-1.5 font-medium text-ink"
+                  className="group inline-flex items-center gap-2.5 font-medium text-ink"
                 >
+                  <Image
+                    src={item.logo}
+                    alt=""
+                    width={64}
+                    height={64}
+                    className="size-8 rounded-full border border-line"
+                  />
                   {item.name}
                   <ArrowUpRightIcon className="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
-                <p className="mt-1 text-xs tracking-[0.25em] text-muted uppercase">
+                <p className="mt-2 pl-[2.625rem] text-xs tracking-[0.25em] text-muted uppercase">
                   {item.ecosystem}
                 </p>
               </div>
@@ -157,7 +175,9 @@ export default function HomePage() {
         </ul>
 
         <div className="flex flex-col gap-3 border-t border-line pt-8 text-base/relaxed text-muted sm:flex-row sm:items-baseline sm:justify-between">
-          <p>{openSource.starknet}</p>
+          <p>
+            <RichTextParts parts={openSource.starknet} />
+          </p>
           <a
             href={openSource.allPullRequests}
             target="_blank"
@@ -171,5 +191,20 @@ export default function HomePage() {
         </div>
       </section>
     </>
+  );
+}
+
+/** Text with emphasised phrases and inline logo pills, from content files. */
+function RichTextParts({ parts }: { parts: RichText }) {
+  return parts.map((part, i) =>
+    typeof part === "string" ? (
+      part
+    ) : "strong" in part ? (
+      <strong key={i} className="font-medium text-ink">
+        {part.strong}
+      </strong>
+    ) : (
+      <LogoPill key={i} {...orgs[part.org]} />
+    ),
   );
 }

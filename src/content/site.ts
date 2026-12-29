@@ -12,6 +12,10 @@ export const site = {
     handle: "JamesVictor-O",
     href: "https://github.com/JamesVictor-O",
   },
+  linkedin: {
+    handle: "James Victor",
+    href: "https://www.linkedin.com/in/james-victor-9363b8229",
+  },
   /** IANA time zone for the local clock in the contact section. */
   timeZone: "Africa/Lagos",
 };

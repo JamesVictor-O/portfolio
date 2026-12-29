@@ -63,7 +63,17 @@ export default async function ProjectPage({
       <p className="mt-12 text-xs font-medium tracking-[0.25em] text-muted uppercase">
         Case study · {number}
       </p>
-      <h1 className="mt-3 text-4xl font-medium tracking-tight">
+      <h1 className="mt-3 flex items-center gap-3 text-4xl font-medium tracking-tight">
+        {project.logo && (
+          <Image
+            src={project.logo}
+            alt=""
+            width={48}
+            height={48}
+            unoptimized
+            className="h-[0.9em] w-auto rounded-[22%]"
+          />
+        )}
         {project.name}
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">{project.summary}</p>
@@ -194,6 +204,16 @@ function NextProject({ project }: { project: Project }) {
           Next project
         </p>
         <p className="mt-4 flex items-center gap-3 text-3xl font-medium tracking-tight">
+          {project.logo && (
+            <Image
+              src={project.logo}
+              alt=""
+              width={48}
+              height={48}
+              unoptimized
+              className="h-[0.9em] w-auto rounded-[22%]"
+            />
+          )}
           {project.name}
           <ArrowRightIcon className="size-6 transition-transform group-hover:translate-x-1" />
         </p>
