@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Design tokens. Change the look of the site here. */
+@theme {
+  --color-paper: #f4f1ea;
+  --color-ink: #191814;
+  --color-muted: #66625a;
+  --color-line: #d8d3c7;
+  --font-sans: var(--font-geist-sans);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* The hanging card swings past the edges; don't let it cause sideways scroll. */
+  html {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+}
